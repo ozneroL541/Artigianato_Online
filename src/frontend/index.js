@@ -13,13 +13,6 @@ const options = {
     index: 'index.html'
 };
 
-/** Rate limiting middleware to prevent abuse */
-const limiter = rateLimit({
-    windowMs: 15 * 1000, // 15 seconds
-    max: 15*100, // Limit each IP to max requests per windowMs
-});
-//app.use(limiter);
-
 const backendUrl = process.env.BACKEND_URL || 'http://localhost:8080';
 
 // API proxy middleware - forward all /api/* requests to backend

@@ -1,4 +1,4 @@
-FROM postgres:latest
+FROM postgres:alpine3.13
 
 LABEL name="db-artigianato_online"
 

@@ -30,7 +30,7 @@ services:
             POSTGRES_PORT: 5432
             JWT_SECRET: jwtsecret
             JWT_TTL: '1h'
-            IP_ADDRESS: localhost
+            IP_ADDRESS: 0.0.0.0
             PORT: '8080'
             PROTOCOL: http
 
@@ -39,9 +39,9 @@ services:
         container_name: frontend-artigianato_online
         restart: always
         ports:
-            - "127.0.0.1:8000:8000"
+            - "8000:8000"
         environment:
-            IP_ADDRESS: localhost
+            IP_ADDRESS: 0.0.0.0
             PORT: '8000'
             BACKEND_URL: http://backend:8080
             PROTOCOL: http
