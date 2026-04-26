@@ -50,13 +50,6 @@ const protocol = process.env.PROTOCOL || 'http';
 /** URL */
 const url = `${protocol}://${ip}:${port}`;
 
-/** Rate limiting middleware to prevent abuse */
-const limiter = reteLimit({
-    windowMs: 30 * 1000, // 1/2 minute
-    max: 120, // Limit each IP to 120 requests per windowMs
-});
-//app.use(limiter);
-
 /** Middleware to enable CORS */
 app.use(cors({
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
@@ -111,6 +104,12 @@ const swaggerOptions = {
  */
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerJsDoc(swaggerOptions)));
 
+/** 
+ * Redirect root URL to API documentation
+ */
+app.get('/', (req, res) => {
+    res.redirect('/api/docs');
+});
 /**
  * @swagger
  * /api/auth/register/artisan:
