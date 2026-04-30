@@ -1,0 +1,15 @@
+[Unit]
+Description=Artigianato Online Service
+After=network.target docker.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+Restart=on-failure
+RestartSec=1
+User=root
+WorkingDirectory=/root/artigianato-online/src
+ExecStart=/usr/bin/docker compose up --remove-orphans -d
+
+[Install]
+WantedBy=multi-user.target
