@@ -28,6 +28,7 @@ release:
 
 install:
 	@echo "Installing Artigianato Online..."
+	@make release
 	@cp $(SERVICE_FILE) /etc/systemd/system/
 	@systemctl daemon-reload
 	@systemctl enable $(SERVICE_FILE)
