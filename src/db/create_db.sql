@@ -1,7 +1,7 @@
 -- Script to create the user and database for the project
-CREATE ROLE artigianato_online WITH LOGIN ENCRYPTED PASSWORD 'password' CREATEDB;
+CREATE ROLE postgres WITH LOGIN ENCRYPTED PASSWORD 'postgres' CREATEDB;
 CREATE DATABASE artigianato_online_db
     WITH 
-    OWNER = artigianato_online
+    OWNER = postgres
     ENCODING = 'UTF8';
-GRANT ALL PRIVILEGES ON DATABASE artigianato_online_db TO artigianato_online;
+GRANT ALL PRIVILEGES ON DATABASE artigianato_online_db TO postgres;
